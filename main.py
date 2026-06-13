@@ -93,12 +93,14 @@ _last_b = False
 
 while True:
     try:
-        client.fetch_into(_pixels)
-        _render(_pixels, _buf, WIDTH, PANEL_W, PANEL_H)
-        _flip()
+        if client.fetch_into(_pixels):
+            _render(_pixels, _buf, WIDTH, PANEL_W, PANEL_H)
+            _flip()
+        else:
+            print("main: CRC mismatch, dropping frame")
     except Exception as e:
         print("main: error:", e)
-        time.sleep(1)
+        time.sleep(0.1)
 
     # Button edge detection — only fires once per press (not held)
     if _buttons_enabled and _wlan is not None:
